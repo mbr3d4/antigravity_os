@@ -1,0 +1,130 @@
+{
+  "daily_boot_sync": {
+    "path": ".agent/scripts/daily_boot_sync.py",
+    "description": "Pipeline de Sincronização Cognitiva e Handover Diário entre chats. Extrai resumo do último diário Obsidian (docs/journal/), casos ativos em runs/ e aprendizados recentes para compor o boot sem consumo excessivo de tokens, além de sondar os túneis de port-forward.",
+    "command": "python3 .agent/scripts/daily_boot_sync.py [--json]",
+    "category": "bootloader",
+    "token_savings_pct": 92.5
+  },
+  "sre_alert_parser": {
+    "path": ".agent/scripts/sre_alert_parser.py",
+    "description": "Parser e Digest de Dumps Brutos de Alertas (Slack/Alertmanager/Datadog). Transforma mensagens extensas e ruidosas em matriz analítica com contagem FIRING/RESOLVED e ofensores, reduzindo de 50.000 tokens para ~200 tokens.",
+    "command": "python3 .agent/scripts/sre_alert_parser.py <arquivo_ou_stdin> [--json]",
+    "category": "observability",
+    "token_savings_pct": 98.4
+  },
+  "audit_promql_double_scraping": {
+    "path": ".agent/scripts/audit_promql_double_scraping.py",
+    "description": "Auditor Estático de Regras PromQL contra Double Scraping e Falsos Positivos. Varre repositórios de PrometheusRule em busca de sum() e count() cegos sem filtro de namespace='message-broker' ou job.",
+    "command": "python3 .agent/scripts/audit_promql_double_scraping.py [diretorio] [--json]",
+    "category": "alert_engineering",
+    "token_savings_pct": 85.0
+  },
+  "prom_query_client": {
+    "path": ".agent/scripts/prom_query_client.py",
+    "description": "Cliente PromQL Direto, Seguro e Read-Only. Executa queries avulsas ou em lote contra a API do Prometheus (port-forward), formata resultados e persiste evidências na pasta de incidentes (runs/) ou learning store.",
+    "command": "python3 .agent/scripts/prom_query_client.py '<promql>' [--incident <ID>] [--batch <file>] [--json]",
+    "category": "telemetry",
+    "token_savings_pct": 88.0
+  },
+  "alertmanager_ingest_client": {
+    "path": ".agent/scripts/alertmanager_ingest_client.py",
+    "description": "Triador Matinal Read-Only do Alertmanager. Conecta via port-forward, audita alertas ativos e ocorrências noturnas/fora de expediente, cruza com o CMDB para identificar squads e tech leads, emitindo briefing de incidentes.",
+    "command": "python3 .agent/scripts/alertmanager_ingest_client.py [--since-hours 16] [--active-only] [--json]",
+    "category": "incident_triage",
+    "token_savings_pct": 95.0
+  },
+  "postmortem_builder": {
+    "path": ".agent/scripts/postmortem_builder.py",
+    "description": "Gerador Autônomo de Postmortems Canônicos Blameless. Lê runs/<RUN_ID>/ (case.json, executive_summary, telemetria) e compila o postmortem formal em docs/postmortems/<ID>.md com 5 Whys e Aletheia Scorecard.",
+    "command": "python3 .agent/scripts/postmortem_builder.py [--run-id <ID>] [--all-resolved] [--force]",
+    "category": "incident_governance",
+    "token_savings_pct": 94.0
+  },
+  "sre_morning_triage": {
+    "path": ".agent/scripts/sre_morning_triage.py",
+    "description": "Triador Matinal Unificado SRE. Executa em 1 comando a varredura TSDB Prometheus (últimas 16h em canais oficiais), avisos da StatusPage corporativa e silêncios do Alertmanager.",
+    "command": "python3 .agent/scripts/sre_morning_triage.py [--hours 16] [--json] [--save]",
+    "category": "incident_triage",
+    "token_savings_pct": 96.0
+  },
+  "cmdb_lookup": {
+    "path": ".agent/scripts/cmdb_lookup.py",
+    "description": "Localizador Ultrarrápido de Entidades do CMDB (<50ms). Busca em memória componentes, squads, pessoas, canais Slack e rotas de escalonamento em .agent/knowledge/cmdb/.",
+    "command": "python3 .agent/scripts/cmdb_lookup.py <termo> [--component <C>] [--squad <S>] [--person <P>] [--channel <CH>] [--json]",
+    "category": "cmdb_governance",
+    "token_savings_pct": 98.2
+  },
+  "postmortem_action_tracker": {
+    "path": ".agent/scripts/postmortem_action_tracker.py",
+    "description": "Rastreador Executivo de Action Items de Postmortems. Varre todos os postmortems em Markdown, cataloga ações preventivas, devedores externos (K8s, DevOps) e audita prazos e pendências.",
+    "command": "python3 .agent/scripts/postmortem_action_tracker.py [--status <pending|all>] [--squad <squad>] [--json]",
+    "category": "incident_governance",
+    "token_savings_pct": 93.5
+  },
+  "ingest_platform_docs": {
+    "path": ".agent/scripts/ingest_platform_docs.py",
+    "description": "Motor de Ingestão e Estruturação de Conhecimento da Plataforma Lab Platform. Varre 291 arquivos Markdown da documentação privada, estruturando 5 trilhas, 775 regras do Aconselhador P0-P3, 60 FAQs, 41 módulos de arquitetura/serviços, 161 convenções e 64 processos operacionais em .agent/knowledge/platform_docs/.",
+    "command": "python3 .agent/scripts/ingest_platform_docs.py",
+    "category": "knowledge_ingestion",
+    "token_savings_pct": 99.2
+  },
+  "platform_knowledge_lookup": {
+    "path": ".agent/scripts/platform_knowledge_lookup.py",
+    "description": "Oráculo de Consulta Ultrarrápida da Plataforma Lab Platform (<50ms). Busca instantânea indexada por regras do Aconselhador (--advisory), dúvidas frequentes (--faq), arquiteturas e serviços (--service), convenções de plataforma (--convention), trilhas (--trail) e processos operacionais (--process).",
+    "command": "python3 .agent/scripts/platform_knowledge_lookup.py <termo> [--advisory <A>] [--faq <F>] [--service <S>] [--convention <C>] [--trail <T>] [--process <P>] [--json]",
+    "category": "platform_knowledge",
+    "token_savings_pct": 98.7
+  },
+  "doc_gap_detector": {
+    "path": ".agent/scripts/doc_gap_detector.py",
+    "description": "Detector de Lacunas e Oportunidades de Contribuição de Documentação. Varre o acervo de postmortems, padrões de arquitetura, incidentes e contratos do OS e cruza com docs/architectures/docs/ para identificar guias, FAQs e runbooks faltantes.",
+    "command": "python3 .agent/scripts/doc_gap_detector.py [--json]",
+    "category": "doc_contribution",
+    "token_savings_pct": 96.0
+  },
+  "doc_publisher": {
+    "path": ".agent/scripts/doc_publisher.py",
+    "description": "Fábrica e Publicador Canônico de Documentação MkDocs para o repositório da Lab Platform. Gera guias e runbooks em conformidade estrita com DOCS-STYLEGUIDE-PTBR.md, atualiza arquivos .pages e emite template de Pull Request pronto para o CI/CD Pipeline.",
+    "command": "python3 .agent/scripts/doc_publisher.py [--candidate <nome>] [--runbook <alerta>]",
+    "category": "doc_contribution",
+    "token_savings_pct": 98.5
+  },
+  "dark_matter_graph": {
+    "path": ".agent/scripts/dark_matter_graph.py",
+    "description": "Motor Determinístico de Grafo Epistêmico e Matéria Escura Arquitetural. Valida integridade referencial, gerencia transições de 5 estados (UNKNOWN, HYPOTHESIS, SUPPORTED, CONFIRMED, CONTRADICTED), bloqueia promoções arbitrárias sem evidência e detecta segredos.",
+    "command": "python3 .agent/scripts/dark_matter_graph.py [--validate] [--summary] [--json]",
+    "category": "architecture_governance",
+    "token_savings_pct": 94.0
+  },
+  "sre_precedent_matcher": {
+    "path": ".agent/scripts/sre_precedent_matcher.py",
+    "description": "Motor de Busca de Precedentes SRE & Passo Zero por Curto-Circuito. Localiza em milissegundos e consumindo <80 tokens a causa raiz de incidentes históricos com sintomas similares a partir de experiences.jsonl, runs/ e postmortems, prescrevendo imediatamente o comando cirúrgico de Passo Zero.",
+    "command": "python3 .agent/scripts/sre_precedent_matcher.py '<sintoma>' [--compact] [--json]",
+    "category": "incident_triage",
+    "token_savings_pct": 95.0
+  },
+  "k8s_output_compressor": {
+    "path": ".agent/scripts/k8s_output_compressor.py",
+    "description": "Compressor e Filtro Anti-Ruído de Saídas do Kubernetes. Filtra 80% a 95% do volume textual bruto gerado por 'kubectl get pods', 'kubectl describe' ou 'kubectl get events', eliminando workloads saudáveis e retendo exclusivamente anomalias, restarts elevados, CrashLoopBackOff e OOMKilled.",
+    "command": "python3 .agent/scripts/k8s_output_compressor.py [--file <arquivo>] [--compact]",
+    "category": "sre_troubleshooting",
+    "token_savings_pct": 90.0
+  },
+  "sre_capacity_audit": {
+    "path": ".agent/scripts/sre_capacity_audit.py",
+    "description": "Motor Canônico de Auditoria de Capacidade, FinOps e Rightsizing. Conecta ao Thanos Query Frontend via port-forward, extrai picos históricos (7 a 30 dias) e P99 de CPU/Memória, cruza com requests dos pods, detecta anomalias em HPAs e projeta reduções de custos e nós na GCP.",
+    "command": "python3 .agent/scripts/sre_capacity_audit.py [--window 7d|30d] [--headroom 0.25] [--namespace <NS>] [--product <PREFIX>] [--json] [--output <FILE>]",
+    "category": "capacity_finops",
+    "token_savings_pct": 94.0
+  },
+  "chat_catalog_engine": {
+    "path": ".agent/scripts/chat_catalog_engine.py",
+    "description": "Motor de Inteligência e Catalogação de Sessões Anteriores do Antigravity OS. Varre e sumariza todos os transcripts do brain, gera títulos semânticos reais, palavras-chave e mantém o índice docs/chats/@chat.md e a busca rápida CLI por temas.",
+    "command": "python3 .agent/scripts/chat_catalog_engine.py [--sync] [--search <query>] [--list <N>]",
+    "category": "knowledge_curation",
+    "token_savings_pct": 96.5
+  }
+}
+
+

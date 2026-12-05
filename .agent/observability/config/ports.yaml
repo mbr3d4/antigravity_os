@@ -1,0 +1,16 @@
+# Antigravity OS — Mapeamento Canônico de Portas Isoladas (Lab Telemetria)
+# Todas as portas são mapeadas com prefixo 4xxxx para evitar qualquer colisão
+# com port-forwards de Produção (40005 Prometheus, 40008 Alertmanager, 3000 Grafana padrão)
+
+ports:
+  grafana: 43000
+  prometheus: 49090
+  telemetry_exporter: 49091
+  otel_grpc: 44317
+  otel_http: 44318
+
+security:
+  bind_address: "127.0.0.1"
+  docker_network: "antigravity-telemetry-net"
+  docker_project: "antigravity-telemetry"
+  docker_context_required: "default"

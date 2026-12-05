@@ -1,0 +1,52 @@
+apiVersion: antigravity.os/v7
+kind: Case
+metadata:
+  description: "Contrato Mestre (V7) para encapsulamento de Incidentes, servindo como dataset imutável para ML e Governança SRE."
+  schema_version: "1.0"
+structure:
+  base_path: "runs/<INCIDENT_ID>/"
+  directories:
+    - name: evidence
+      description: "Artefatos imutáveis coletados da infraestrutura (logs, manifests, kubectl outputs)."
+    - name: reports
+      description: "Laudos especializados em Markdown gerados por sub-agentes (metric_engineer, rabbit_specialist, hestia)."
+    - name: artifacts
+      description: "Artefatos de resolução (Patch YAMLs, Kustomize overlays, Rollback plans)."
+  files:
+    - name: events.jsonl
+      type: "Event Sourcing Stream"
+      description: "Registro cronológico, em JSON Lines, de todas as ações tomadas pelo orquestrador, sub-agentes e operadores."
+      schema:
+        timestamp: "ISO 8601"
+        actor: "Agente ou Humano"
+        event: "Nome do evento (ex: HESTIA_QUERY_SUCCESS)"
+        payload: "Objeto arbitrário com os dados do evento"
+    - name: graph.json
+      type: "Causal Investigation Graph"
+      description: "Topologia do incidente mapeada em nós e arestas com nível de suspeita e confiança."
+      schema:
+        nodes: "[{id, type, name, status, suspicion}]"
+        edges: "[{source, target, relation, confidence}]"
+    - name: audit_report.json
+      type: "Multidimensional Audit Matrix"
+      description: "Gerado exclusivamente por Aletheia, medindo a integridade da investigação."
+      schema:
+        auditor: "Aletheia"
+        scores: 
+          workflow_integrity: int
+          tier0_compliance: int
+          knowledge_usage: int
+          hallucination_risk: int
+          human_execution: boolean
+          evidence_contract: boolean
+          confidence_consistency: int
+        overall_score: int
+        status: "string"
+    - name: features.json
+      type: "Machine Learning Payload"
+      description: "Vetor de features (Root Cause, Component, Confidence, MTTD/MTTR) extraído do Case final para treinamento supervisionado."
+      schema:
+        incident_id: "string"
+        root_cause_category: "string"
+        confidence_score: int
+        time_to_resolve_minutes: int

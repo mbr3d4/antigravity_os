@@ -1,0 +1,10 @@
+gate: phase1_detection
+description: "Validação do Alerta de Entrada."
+entry_criteria:
+  - "Sintoma ou payload de alerta fornecido."
+actions:
+  - "Inicializar Grafo Causal no estado."
+  - "Buscar contexto institucional (Héstia)."
+exit_criteria:
+  - "Nó inicial do grafo mapeado."
+  - "Event Bus emite: INCIDENT_CREATED."

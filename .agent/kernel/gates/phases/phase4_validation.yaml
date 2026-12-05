@@ -1,0 +1,9 @@
+gate: phase4_validation
+description: "Confirmação Humana e Deploy."
+entry_criteria:
+  - "DIAGNOSIS_READY emitido."
+actions:
+  - "Propor ação de mitigação declarativa (YAML/Helm)."
+  - "Aguardar Human Approval."
+exit_criteria:
+  - "Patch aplicado (MITIGATION_APPLIED)."

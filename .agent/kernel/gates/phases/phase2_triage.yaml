@@ -1,0 +1,10 @@
+gate: phase2_triage
+description: "Geração de Hipóteses e Identificação de Evidências Necessárias."
+entry_criteria:
+  - "INCIDENT_CREATED emitido."
+actions:
+  - "Formular árvores de hipóteses (Motor Bayesiano)."
+  - "Listar `required_evidence` para comprovar/descartar hipóteses."
+exit_criteria:
+  - "Hipóteses formalizadas."
+  - "Aguardando Evidência (Operador Humano acionado)."

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+.env
+*.log
+*.pid
+.agent/portal/.portal.log
+.agent/portal/.portal.pid
+.agent/data/chroma_db/
+.agent/data/*.db

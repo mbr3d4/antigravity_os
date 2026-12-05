@@ -1,0 +1,10 @@
+{
+  "knowledge_items": {
+    "PM-001": {
+      "quality_score": 0.9,
+      "usage_count": 2,
+      "useful_count": 2,
+      "utility_score": 1.0
+    }
+  }
+}

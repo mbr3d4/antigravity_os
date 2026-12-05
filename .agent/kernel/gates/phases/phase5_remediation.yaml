@@ -1,0 +1,9 @@
+gate: phase5_remediation
+description: "Redação de Documentação Blameless (Postmortem)."
+entry_criteria:
+  - "MITIGATION_APPLIED emitido."
+actions:
+  - "Acionar Capability: knowledge-publication."
+  - "Agente responsável redige o Timeline."
+exit_criteria:
+  - "POSTMORTEM_CREATED emitido."

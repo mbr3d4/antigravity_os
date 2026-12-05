@@ -1,0 +1,36 @@
+# Agent Role-Based Access Control (RBAC) and Tier-0 Lock Policy
+
+tier0_global_lock:
+  forbidden_binaries:
+    - "kubectl"
+    - "helm"
+    - "kustomize"
+    - "terraform"
+    - "ansible"
+    - "gcloud"
+    - "aws"
+    - "az"
+  forbidden_actions:
+    - "delete"
+    - "truncate"
+    - "drop"
+    - "apply"
+    - "create"
+    - "patch"
+
+roles:
+  orchestrator:
+    shell_access: true
+    description: "Zeus Orchestrator with bounded administrative analysis"
+  investigator:
+    shell_access: false
+    allowed_commands:
+      - "python3"
+      - "ls"
+      - "cat"
+      - "grep"
+  curator:
+    shell_access: false
+    allowed_commands:
+      - "python3"
+      - "git"

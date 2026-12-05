@@ -1,0 +1,37 @@
+# Bayesian Hypothesis Engine Schema
+# Este schema define como as hipóteses são rastreadadas, avaliadas e evoluídas durante um incidente.
+# Uma hipótese começa com confiança baixa e apenas muda de pontuação quando FATOS empíricos
+# são validados no Blackboard.
+
+schema:
+  type: object
+  properties:
+    hypothesis:
+      type: array
+      items:
+        type: object
+        properties:
+          id: 
+            type: string
+            description: "Identificador único da hipótese (ex: H1, H2)"
+          name: 
+            type: string
+            description: "Nome curto descritivo (ex: 'OOMKilled por picos de ingestão')"
+          confidence: 
+            type: float
+            description: "Probabilidade atual (0.00 a 1.00). Atualizada dinamicamente."
+          supporting_evidence: 
+            type: array
+            items:
+              type: string
+              description: "Referências a Fatos postados no Blackboard que fortalecem a hipótese."
+          contradicting_evidence:
+            type: array
+            items:
+              type: string
+              description: "Referências a Fatos postados no Blackboard que enfraquecem a hipótese."
+          required_evidence:
+            type: array
+            items:
+              type: string
+              description: "Ações ou comandos pendentes necessários para comprovar a hipótese (ex: 'describe pod', 'previous_logs')."

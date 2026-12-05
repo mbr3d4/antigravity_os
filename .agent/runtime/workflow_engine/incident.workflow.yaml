@@ -1,0 +1,24 @@
+workflow: incident_resolution
+trigger_event: INCIDENT_CREATED
+
+steps:
+  - id: investigate
+    emit_intent: DIAGNOSIS_REQUIRED
+    wait_for_event: DIAGNOSIS_READY
+    
+  - id: remediate
+    emit_intent: MITIGATION_REQUIRED
+    wait_for_event: MITIGATION_APPLIED
+    
+  - id: document
+    emit_intent: DOCUMENT_REQUIRED
+    wait_for_event: POSTMORTEM_CREATED
+    
+  - id: ingest
+    emit_intent: KNOWLEDGE_INGESTION_REQUIRED
+    wait_for_event: KNOWLEDGE_INDEXED
+    
+  - id: close
+    action: system_closure
+    message: "Workflow de incidente finalizado via Blackboard."
+

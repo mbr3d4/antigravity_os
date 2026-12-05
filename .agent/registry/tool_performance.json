@@ -1,0 +1,24 @@
+{
+  "tools": {
+    "kubectl logs": {
+      "usage_count": 3,
+      "contexts": {
+        "CrashLoopBackOff": {
+          "usage_count": 3,
+          "useful_count": 3,
+          "usefulness_rate": 1.0
+        }
+      }
+    },
+    "kubectl get events": {
+      "usage_count": 3,
+      "contexts": {
+        "CrashLoopBackOff": {
+          "usage_count": 3,
+          "useful_count": 0,
+          "usefulness_rate": 0.0
+        }
+      }
+    }
+  }
+}

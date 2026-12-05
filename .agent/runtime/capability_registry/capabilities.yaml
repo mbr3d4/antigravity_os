@@ -1,0 +1,28 @@
+capabilities:
+  - name: edge-analysis
+    description: "Diagnóstico profundo de redes, ingress, proxies e service mesh."
+    providers:
+      - agent: eolo
+        priority: 100
+        confidence_threshold: 0.80
+
+  - name: knowledge-publication
+    description: "Redação formal de documentação blameless e linha do tempo de incidentes."
+    providers:
+      - agent: thoth
+        priority: 100
+        confidence_threshold: 0.90
+
+  - name: knowledge-ingestion
+    description: "Indexação vetorial e classificação taxonômica de novas lições aprendidas."
+    providers:
+      - agent: hestia
+        priority: 100
+        confidence_threshold: 0.95
+
+  - name: backend-architecture
+    description: "Avaliação estrutural e refatoração de código Node.js/Python de servidores."
+    providers:
+      - agent: backend-specialist
+        priority: 100
+        confidence_threshold: 0.85

@@ -1,0 +1,26 @@
+{
+  "name": "antigravity-os",
+  "version": "2.0.0",
+  "description": "Antigravity OS - SRE Cognitive Operating System & Observability Platform",
+  "main": ".agent/scripts/boot.py",
+  "scripts": {
+    "setup": "bash install.sh",
+    "setup:kiro": "bash install.sh --kiro",
+    "boot": "python3 .agent/scripts/boot.py",
+    "audit:capacity": "python3 .agent/scripts/sre_capacity_audit.py",
+    "triage": "python3 .agent/scripts/sre_morning_triage.py",
+    "portforward:thanos": "kubectl port-forward -n monitoring svc/thanos-query-frontend 40005:9090",
+    "portforward:alertmanager": "kubectl port-forward svc/alertmanager -n monitoring 40008:9093"
+  },
+  "keywords": [
+    "sre",
+    "observability",
+    "antigravity",
+    "thanos",
+    "prometheus",
+    "kiro",
+    "lab"
+  ],
+  "author": "Marcelo Breda & Antigravity OS Team",
+  "license": "UNLICENSED"
+}

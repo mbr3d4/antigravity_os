@@ -1,0 +1,17 @@
+workflow:
+  name: "Closed-Loop Enforcement"
+  description: "Garante que o SRE Operator não abandone incidentes no estado waiting_for_resolution"
+  
+  trigger:
+    on_every_user_message: true
+    
+  condition: "incident.status == 'waiting_for_resolution' or incident.status == 'open'"
+  
+  action:
+    type: "remind_operator"
+    message_format: |
+      > [!WARNING]
+      > **⚠️ PENDÊNCIA SRE ATIVA:**
+      > Lembrete do OS: Temos o incidente `[INCIDENT_ID]` aguardando resolução de `[ASSIGNED_PERSON_NAME]`.
+      > Status atual: `[INCIDENT_STATUS]`.
+      > Assim que os alertas de "Resolvido" dispararem, me avise para gerarmos o Postmortem ou fecharmos o diagnóstico formalmente.

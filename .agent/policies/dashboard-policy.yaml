@@ -1,0 +1,38 @@
+# .agent/policies/dashboard-policy.yaml
+# Governança SRE de Visualização
+# Estas regras se aplicam universalmente a dashboards, e são interpretadas pelos validadores e por Argos.
+
+version: "1.0"
+kind: DashboardPolicy
+
+hard_gates:
+  - id: DP-001
+    description: "Datasource UID não pode ser fixo (hardcoded)."
+    enforcement: "Obrigatório"
+    validator: "regex"
+    pattern: "\\$\\{datasource\\}"
+  
+  - id: DP-002
+    description: "Todo dashboard precisa conter as tags do ecossistema SRE."
+    enforcement: "Obrigatório"
+    validator: "json_path"
+    path: "$.tags"
+
+  - id: DP-003
+    description: "Todo painel deve possuir título e descrição de mitigação."
+    enforcement: "Obrigatório"
+    validator: "json_path"
+    path: "$.panels[*].description"
+
+guidelines:
+  - id: GD-001
+    description: "Dashboard Overview deve priorizar Golden Signals no topo."
+    enforcement: "Recomendado"
+  
+  - id: GD-002
+    description: "Máximo de 12 painéis simultâneos visíveis. Excedente deve ir para Rows colapsadas."
+    enforcement: "Recomendado"
+
+  - id: GD-003
+    description: "Uso de cores restrito a Verde (bom), Laranja (warning) e Vermelho (crítico)."
+    enforcement: "Recomendado"

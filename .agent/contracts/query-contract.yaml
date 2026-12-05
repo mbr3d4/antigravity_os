@@ -1,0 +1,29 @@
+# .agent/contracts/query-contract.yaml
+# Contrato de saída estruturada para a Agente Cassandra (Mestre PromQL)
+# O Orchestrator (Runtime) exige que Cassandra entregue a matemática estritamente neste formato.
+# Cassandra não executa workflows, não gera JSON de Dashboards e não versiona arquivos. Ela gera este YAML.
+
+version: "1.0"
+kind: QueryContract
+
+metadata:
+  metric_name: "string (ex: ingress_success_rate)"
+  type: "string (counter | gauge | histogram | ratio)"
+  unit: "string (percent | reqps | bytes | s | short)"
+
+query:
+  expr: "string (PromQL exata, validada, pronta para execução)"
+
+semantics:
+  direction: "string (higher_is_better | lower_is_better)"
+  thresholds:
+    good: "string/number (ex: '>= 99')"
+    warning: "string/number (ex: '< 99 and >= 95')"
+    critical: "string/number (ex: '< 95')"
+
+dimensions:
+  - "list of labels (ex: namespace, ingress_class, node)"
+
+source:
+  catalog: "prometheus_metrics_dictionary.json"
+  confidence_score: "number (0-100)"

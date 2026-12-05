@@ -1,0 +1,10 @@
+gate: phase6_postmortem
+description: "Indexação de Conhecimento e Encerramento."
+entry_criteria:
+  - "POSTMORTEM_CREATED emitido."
+actions:
+  - "Acionar Capability: knowledge-ingestion."
+  - "Agente responsável atualiza o repositório global."
+exit_criteria:
+  - "KNOWLEDGE_INDEXED emitido."
+  - "Zeus finaliza a sessão."

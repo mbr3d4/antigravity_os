@@ -1,0 +1,79 @@
+/* ==========================================================================
+   po-ui-tokens.css - Lab Animalia DS / PO-UI Design Tokens & Palette
+   Suporte a tema Dual: Olympus Dark (War Room SRE) & PO-UI Light (Corporativo)
+   ========================================================================== */
+
+:root {
+  /* PO-UI Corporate Light Base */
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "Fira Code", "JetBrains Mono", Consolas, Menlo, Monaco, monospace;
+  
+  --color-brand-primary: #0c6cbb;
+  --color-brand-primary-hover: #0a5a9c;
+  --color-brand-primary-light: #e6f0fa;
+  --color-brand-zeus: #7c3aed;
+  --color-brand-zeus-light: #f3e8ff;
+
+  --color-bg-base: #0b0f19;
+  --color-bg-surface: #111827;
+  --color-bg-card: #1f2937;
+  --color-bg-elevated: #374151;
+  --color-bg-code: #030712;
+
+  --color-text-main: #f9fafb;
+  --color-text-muted: #9ca3af;
+  --color-text-subtle: #6b7280;
+  --color-text-inverse: #111827;
+
+  --color-border: #374151;
+  --color-border-subtle: #1f2937;
+  --color-border-active: #60a5fa;
+
+  --color-status-success: #10b981;
+  --color-status-success-bg: rgba(16, 185, 129, 0.15);
+  --color-status-warning: #f59e0b;
+  --color-status-warning-bg: rgba(245, 158, 11, 0.15);
+  --color-status-danger: #ef4444;
+  --color-status-danger-bg: rgba(239, 68, 68, 0.15);
+  --color-status-info: #06b6d4;
+  --color-status-info-bg: rgba(6, 182, 212, 0.15);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+
+  --transition-fast: 0.15s ease-in-out;
+  --transition-normal: 0.25s ease-in-out;
+}
+
+[data-theme="light"] {
+  --color-bg-base: #f4f6f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-elevated: #f1f5f9;
+  --color-bg-code: #0f172a;
+
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+  --color-text-subtle: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+  --color-border-active: #0c6cbb;
+
+  --color-status-success-bg: #ecfdf5;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-danger-bg: #fef2f2;
+  --color-status-info-bg: #ecfeff;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+

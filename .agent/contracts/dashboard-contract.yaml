@@ -1,0 +1,22 @@
+# .agent/contracts/dashboard-contract.yaml
+# Contrato de entrada estruturada para o Agente Argos (Arquiteto de Dashboard)
+# Argos não analisa catálogos crus, ele não escreve matemática e não calcula percentuais.
+# Argos consome este contrato (preenchido por Cassandra/Runtime) e projeta a UX (Grafana JSON/ConfigMap).
+
+version: "1.0"
+kind: DashboardContract
+
+metadata:
+  dashboard_uid: "string"
+  domain_prefix: "string (ex: 08-service-reliability)"
+  operational_tier: "string (ex: t0)"
+
+panels:
+  - panel_title: "string"
+    panel_type: "string (stat | timeseries | table | gauge)"
+    query_contract_ref: "string (referência ao metric_name do QueryContract)"
+    visual_encoding:
+      color_scheme: "string (thresholds | palette-classic | solid)"
+      legend_mode: "string (table | list | none)"
+    navigation:
+      drill_down_url: "string (opcional)"

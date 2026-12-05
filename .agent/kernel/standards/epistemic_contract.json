@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Antigravity OS Epistemic Architecture Contract",
+  "version": "1.0.0",
+  "description": "Schema determinístico para o Contrato Epistêmico e Dark Matter Graph (Regra 23 do Kernel)",
+  "definitions": {
+    "epistemic_state": {
+      "type": "string",
+      "enum": ["UNKNOWN", "HYPOTHESIS", "SUPPORTED", "CONFIRMED", "CONTRADICTED"],
+      "description": "Taxonomia formal de 5 estados para arestas e afirmações arquiteturais"
+    },
+    "relation_type": {
+      "type": "string",
+      "enum": [
+        "http_rest",
+        "identity_auth",
+        "authorization_roles",
+        "messaging_amqp",
+        "database_sql",
+        "database_nosql",
+        "grpc",
+        "configuration",
+        "unknown"
+      ]
+    },
+    "transition_record": {
+      "type": "object",
+      "required": ["from_state", "to_state", "justification", "timestamp", "actor", "validation_criteria"],
+      "properties": {
+        "from_state": { "$ref": "#/definitions/epistemic_state" },
+        "to_state": { "$ref": "#/definitions/epistemic_state" },
+        "justification": { "type": "string", "minLength": 10 },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "environment": { "type": "string" },
+            "cluster": { "type": "string" },
+            "namespace": { "type": "string" }
+          }
+        },
+        "actor": { "type": "string" },
+        "validation_criteria": { "type": "string", "minLength": 5 }
+      },
+      "additionalProperties": false
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["id", "description", "status"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^H[0-9]+$" },
+        "description": { "type": "string", "minLength": 10 },
+        "supporting_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "counter_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "refuted", "superseded", "confirmed"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "secret_reference": {
+      "type": "object",
+      "required": ["key_ref"],
+      "properties": {
+        "key_ref": { "type": "string" },
+        "vault_path": { "type": "string" },
+        "variable_group": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_\\-\\.]+$" },
+        "type": {
+          "type": "string",
+          "enum": ["service", "workload", "datastore", "identity_provider", "broker", "external_service", "ingress", "gateway"]
+        },
+        "label": { "type": "string" },
+        "environment_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "metadata": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target", "relation_type", "state", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_\\-\\.]+$" },
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "relation_type": { "$ref": "#/definitions/relation_type" },
+        "state": { "$ref": "#/definitions/epistemic_state" },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "environment": { "type": "string" },
+            "cluster": { "type": "string" },
+            "namespace": { "type": "string" }
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/hypothesis" }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "transitions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/transition_record" }
+        },
+        "limitations": { "type": "string" },
+        "secret_references": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/secret_reference" }
+        },
+        "updated_at": { "type": "string" },
+        "last_verified_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": ["schema_version", "updated_at", "nodes", "edges"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "description": { "type": "string" },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/edge" }
+    }
+  },
+  "additionalProperties": false
+}

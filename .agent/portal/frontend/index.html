@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olympus 2.0 — Agent Operations & Intelligence Cockpit — Antigravity OS</title>
+  <link rel="stylesheet" href="/assets/css/po-ui-tokens.css?v=20261101_9">
+  <link rel="stylesheet" href="/assets/css/cockpit.css?v=20261101_9">
+</head>
+<body>
+
+  <!-- TOP HEADER (OLYMPUS 2.0 AGENT OPERATIONS CENTER) -->
+  <header class="po-header">
+    <div class="po-brand">
+      <div class="po-logo-badge">⚡ OLYMPUS 2.0</div>
+      <div>
+        <span class="po-title">Agent Operations Center</span>
+        <span class="po-subtitle">Antigravity OS · Unified Cockpit</span>
+      </div>
+    </div>
+
+    <div class="po-header-actions">
+      <!-- OS Runtime Status Pill -->
+      <div class="header-pill status-pill-online" title="Estado do Kernel e Runtime do Antigravity OS">
+        <span class="tunnel-dot online"></span>
+        <span>OS RUNTIME: <strong>ONLINE</strong></span>
+      </div>
+
+      <!-- Environment Context Dropdown (100% Agnóstico) -->
+      <div class="env-context-box" title="Contexto de Ambiente Operacional">
+        <span class="env-label">CONTEXT:</span>
+        <select id="select-env-context" class="env-select">
+          <option value="air-gapped" selected>LOCAL / AIR-GAPPED</option>
+          <option value="none">NOT SELECTED</option>
+          <option value="stg">STAGING</option>
+          <option value="prd">PRODUCTION</option>
+        </select>
+      </div>
+
+      <!-- Governance Tier-0 Pill -->
+      <div class="header-pill status-pill-guard" title="Kernel Tier-0 Invariants Enforced">
+        <span>🛡️ TIER-0: <strong>ENFORCED</strong></span>
+      </div>
+
+      <!-- Theme Switcher -->
+      <button id="btn-theme-toggle" class="btn-icon" title="Alternar Tema (Dark War Room / PO-UI Light)">
+        🌓
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY GRID (UNIFIED 2-PANE: SIDEBAR + CENTER STAGE) -->
+  <div class="cockpit-body">
+    
+    <!-- LEFT SIDEBAR: NAVEGAÇÃO REORGANIZADA EM 4 PILARES -->
+    <nav class="cockpit-sidebar">
+      
+      <!-- PILAR 1: OVERVIEW -->
+      <div class="nav-section-title">OVERVIEW</div>
+      <div class="nav-item active" data-tab="overview">
+        <span class="nav-icon">📊</span>
+        <span>Overview Executivo</span>
+      </div>
+
+      <!-- PILAR 2: AGENT OPERATIONS -->
+      <div class="nav-section-title">AGENT OPERATIONS</div>
+      <div class="nav-item" data-tab="runtime">
+        <span class="nav-icon">🧠</span>
+        <span>Agent Runtime & Especialistas</span>
+      </div>
+      <div class="nav-item" data-tab="chat">
+        <span class="nav-icon">📜</span>
+        <span>Histórico de Conversas</span>
+      </div>
+      <div class="nav-item" data-tab="incidents">
+        <span class="nav-icon">🚨</span>
+        <span>Incidentes & RCA</span>
+      </div>
+      <div class="nav-item" data-tab="workflows">
+        <span class="nav-icon">🔄</span>
+        <span>Workflows & Execuções</span>
+      </div>
+
+      <!-- PILAR 3: OBSERVABILITY -->
+      <div class="nav-section-title">OBSERVABILITY</div>
+      <div class="nav-item" data-tab="telemetry">
+        <span class="nav-icon">📈</span>
+        <span>Telemetry Providers (MCP)</span>
+      </div>
+
+      <!-- PILAR 4: GOVERNANCE & KNOWLEDGE -->
+      <div class="nav-section-title">GOVERNANCE & KNOWLEDGE</div>
+      <div class="nav-item" data-tab="cmdb">
+        <span class="nav-icon">🏛️</span>
+        <span>CMDB & Topologia</span>
+      </div>
+      <div class="nav-item" data-tab="governance">
+        <span class="nav-icon">🛡️</span>
+        <span>Políticas & Tier-0</span>
+      </div>
+      <div class="nav-item" data-tab="journal">
+        <span class="nav-icon">📓</span>
+        <span>Diário SRE & @chat</span>
+      </div>
+      <div class="nav-item" data-tab="git">
+        <span class="nav-icon">🔀</span>
+        <span>Git & Repositórios</span>
+      </div>
+
+      <!-- PILAR 5: SETTINGS -->
+      <div class="nav-section-title">SYSTEM</div>
+      <div class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>Configurações & Status</span>
+      </div>
+
+      <!-- OPERATOR & PLATFORM PROFILE CARD -->
+      <div class="sidebar-profile-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.35rem;">
+          <span style="font-size:0.7rem; color:var(--color-text-subtle);">Status da Plataforma:</span>
+          <span style="font-size:0.68rem; color:var(--color-status-success); font-weight:700;">● Operacional</span>
+        </div>
+        <div style="font-size:0.8rem; font-weight:600; color:var(--color-text-main);">
+          👤 Marcelo Breda (SRE)
+        </div>
+        <div style="font-size:0.7rem; color:var(--color-brand-primary); margin-top:0.15rem;">
+          Motor: Gemini 3.8 Flash (High)
+        </div>
+      </div>
+    </nav>
+
+    <!-- CENTER STAGE: PALCO PRINCIPAL FULL-WIDTH -->
+    <main id="cockpit-stage" class="cockpit-stage">
+      <div style="padding: 2.5rem; text-align: center; color: var(--color-text-muted);">
+        Carregando Olympus 2.0 Agent Operations Cockpit...
+      </div>
+    </main>
+
+  </div>
+
+  <!-- BOTTOM BAR: CONSOLE AIR-GAPPED -->
+  <div id="cockpit-console-container"></div>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="/assets/js/app.js?v=20261101_9"></script>
+</body>
+</html>

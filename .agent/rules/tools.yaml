@@ -1,0 +1,50 @@
+# SRE Tool Registry (Governança de Automações)
+# Controlado por: 🐺 Anúbis (policy-engine)
+
+tools:
+  sre_housekeeping.py:
+    description: "Auditoria estrutural do repositório"
+    owner: "🚪 Janus"
+    risk_level: "LOW"
+    approval_required: false
+    allowed_roles:
+      - "platform-maintainer"
+      - "orchestrator"
+
+  chaos_runner.py:
+    description: "Injeção de falhas e stress tests"
+    owner: "🔨 Hefesto"
+    risk_level: "CRITICAL"
+    approval_required: true
+    allowed_roles:
+      - "platform-engineer"
+      - "orchestrator"
+
+  rbac_checker.py:
+    description: "Auditor de permissionamento"
+    owner: "🐺 Anúbis"
+    risk_level: "LOW"
+    approval_required: false
+    allowed_roles:
+      - "compliance-auditor"
+      - "policy-engine"
+      - "orchestrator"
+
+  runtime_state.py:
+    description: "Motor de estado de incidentes"
+    owner: "🧵 Moiras"
+    risk_level: "MEDIUM"
+    approval_required: false
+    allowed_roles:
+      - "runtime-state"
+      - "orchestrator"
+      - "observability-stack"
+      - "incident-archivist"
+      - "alert-engineer"
+
+  activity_feed.py:
+    description: "Ledger imutável de eventos"
+    owner: "📜 Thoth"
+    risk_level: "LOW"
+    approval_required: false
+    allowed_roles: ["*"] # Todos podem gravar logs

@@ -1,0 +1,49 @@
+# Deterministic Policies for Antigravity Policy Engine
+
+kubernetes:
+  production:
+    require_human_approval: true
+    allow_latest_tag: false
+    require_resource_limits: true
+
+database:
+  drop_table:
+    forbidden: true
+  truncate_table:
+    forbidden: true
+
+secrets:
+  exposure:
+    forbidden: true
+    detect_plain_text: true
+
+agent:
+  telemetry:
+    enforce_persistence: true
+    directory: "runs/"
+
+version_control:
+  enforce_auto_commit: true
+  tracked_paths:
+    - ".agent/kernel"
+    - ".agent/policies"
+    - ".agent/policies.yaml"
+    - ".agent/agents"
+    - ".agent/skills"
+    - ".agent/workflows"
+    - ".agent/knowledge"
+    - ".agent/rules"
+    - ".agent/data"
+    - ".agent/state"
+    - ".agent/memory"
+    - ".agent/scripts"
+    - ".agent/registry"
+    - ".agent/observability"
+    - ".agent/tests"
+    - ".agent/AGENTS.md"
+    - "GEMINI.md"
+    - "WORKSPACE.md"
+    - "docs/journal"
+    - "docs/architectures"
+    - "docs/sre-analysis"
+    - "docs/upgrades"

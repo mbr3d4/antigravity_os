@@ -1,0 +1,38 @@
+events:
+  - id: INCIDENT_CREATED
+    description: "Um novo incidente foi reportado e aceito."
+    payload_schema:
+      type: object
+      properties:
+        trace_id: string
+        artifact_refs: array[string]
+        
+  - id: DIAGNOSIS_READY
+    description: "Um agente propôs um diagnóstico no Blackboard."
+    payload_schema:
+      type: object
+      properties:
+        trace_id: string
+        
+  - id: MITIGATION_APPLIED
+    description: "O humano aplicou a correção sugerida."
+    payload_schema:
+      type: object
+      properties:
+        trace_id: string
+    
+  - id: POSTMORTEM_CREATED
+    description: "O documento final foi redigido."
+    payload_schema:
+      type: object
+      properties:
+        trace_id: string
+        artifact_ref: string
+        
+  - id: KNOWLEDGE_INDEXED
+    description: "O Postmortem foi absorvido pela governança vetorial/grafo do OS."
+    payload_schema:
+      type: object
+      properties:
+        trace_id: string
+

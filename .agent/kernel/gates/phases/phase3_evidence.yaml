@@ -1,0 +1,10 @@
+gate: phase3_evidence
+description: "Extração e Validação de Provas (Anti-Hallucination Lock)."
+entry_criteria:
+  - "Logs, métricas ou dumps (Artifacts) fornecidos pelo Operador."
+actions:
+  - "Sanitização via PRE_INGEST Hook."
+  - "Agentes extraem Fatos e postam no Blackboard."
+exit_criteria:
+  - "Confidence Score da hipótese principal atinge limite (>= 0.85)."
+  - "Event Bus emite: DIAGNOSIS_READY."
